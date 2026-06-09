@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="format-detection" content="telephone=no" />
+    <meta name="description" content="班味浓度检测仪，一份轻松有趣的打工人状态测试。" />
+    <title>班味浓度检测仪</title>
+    <link rel="stylesheet" href="./styles/main.css" />
+  </head>
+  <body>
+    <div class="vibe-barrage" id="vibeBarrage" aria-hidden="true"></div>
+
+    <main class="app-shell" id="app">
+      <section class="screen screen-hero is-active" data-screen="hero">
+        <div class="bg-mark" aria-hidden="true">BW</div>
+        <div class="device">
+          <div class="device__top">
+            <span class="status-dot"></span>
+            <span>WORK ODOR SCAN / 工位气味采样终端</span>
+            <span class="device-code">BW-06</span>
+          </div>
+
+          <div class="scan-window" aria-hidden="true">
+            <div class="scan-grid"></div>
+            <div class="scan-readout">
+              <span>DETECTING</span>
+              <strong>班味样本</strong>
+            </div>
+            <div class="scan-line"></div>
+            <div class="badge-ring">
+              <span>班</span>
+            </div>
+            <div class="noise-tag noise-tag--left">收到反射</div>
+            <div class="noise-tag noise-tag--right">灵魂离线</div>
+          </div>
+
+          <div class="hero-copy">
+            <p class="eyebrow">JoyAI VibeCoding 测一测</p>
+            <h1>班味浓度检测仪</h1>
+            <p class="lead">读取你的工牌残留、会议耐受度和“收到”条件反射，生成一份今日去班味报告。</p>
+          </div>
+
+          <div class="terminal-strip" aria-hidden="true">
+            <span>SYS: 已连接工位空气</span>
+            <span>LOG: 正在抓取摸鱼波形</span>
+            <span>WARN: 下班灵魂信号偏弱</span>
+          </div>
+
+          <div class="metric-board" aria-label="检测项目">
+            <div class="metric">
+              <span>工牌残留</span>
+              <strong>READY</strong>
+            </div>
+            <div class="metric">
+              <span>灵魂电量</span>
+              <strong>--%</strong>
+            </div>
+            <div class="metric">
+              <span>会议气压</span>
+              <strong>待测</strong>
+            </div>
+          </div>
+
+          <button class="primary-btn" type="button" data-action="start">插入工牌，开始检测</button>
+        </div>
+      </section>
+
+      <section class="screen screen-quiz" data-screen="quiz">
+        <div class="quiz-panel">
+          <div class="panel-label" aria-hidden="true">SAMPLE FILE</div>
+          <header class="quiz-header">
+            <div>
+              <p class="eyebrow">样本采集中</p>
+              <h2 id="questionTitle">正在加载检测项</h2>
+            </div>
+            <div class="step-counter" id="stepCounter">01/08</div>
+          </header>
+
+          <div class="progress-track" aria-hidden="true">
+            <div class="progress-bar" id="progressBar"></div>
+          </div>
+
+          <p class="question-copy" id="questionCopy"></p>
+          <div class="answer-list" id="answerList"></div>
+
+          <div class="quiz-footer">
+            <span class="signal-dot"></span>
+            <span id="scanHint">正在校准“收到”频率</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="screen screen-loading" data-screen="loading">
+        <div class="loading-card">
+          <div class="panel-label" aria-hidden="true">REPORT PRINTER</div>
+          <div class="meter">
+            <div class="meter__needle"></div>
+            <span>SCAN</span>
+          </div>
+          <h2>正在生成检测报告</h2>
+          <p id="loadingText">分析工位残留气息中...</p>
+          <div class="loading-lines" aria-hidden="true">
+            <span></span>
+            <span></span>
+            <span></span>
+          </div>
+        </div>
+      </section>
+
+      <section class="screen screen-result" data-screen="result">
+        <div class="report-card" id="reportCard">
+          <div class="report-ribbon">异常工位状态回执</div>
+          <div class="report-head">
+            <div class="report-title-block">
+              <p class="eyebrow">班味检测报告</p>
+              <h2 id="resultTitle">检测完成</h2>
+              <span class="report-subcode">WORK ODOR RESULT FILE</span>
+            </div>
+            <div class="report-stamp" id="resultStamp">已检测</div>
+            <div class="report-evidence" aria-label="班味状态证据">
+              <div class="evidence-photos">
+                <img
+                  id="evidenceImageA"
+                  src="./img/40_1040g3k831fvd5cakgcd04a6nsojf3tauqaj3pjo!nd_dft_wgth_jpg_3.jpeg"
+                  alt="班味状态小表情包"
+                />
+                <img
+                  id="evidenceImageB"
+                  src="./img/24_1040g00831r7m4oq7ng305ofd58rk19bnv6qnf08!nd_dft_wlteh_jpg_3.jpeg"
+                  alt="班味状态小表情包"
+                />
+                <img
+                  id="evidenceImageC"
+                  src="./img/26_1040g00831r7m4oq7ng605ofd58rk19bnhje6rn0!nd_dft_wlteh_jpg_3.jpeg"
+                  alt="班味状态小表情包"
+                />
+              </div>
+              <div class="evidence-tags">
+                <span id="evidenceTagA">灵魂电量待校准</span>
+                <span id="evidenceTagB">下班信号采集中</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="score-area">
+            <span class="score-label">班味浓度</span>
+            <strong id="scoreValue">--%</strong>
+            <div class="score-ring" aria-hidden="true">
+              <span></span>
+            </div>
+          </div>
+
+          <div class="meme-card">
+            <div class="meme-sticker">
+              <img
+                id="memeImage"
+                src="./img/8_1040g008320h34ld15c3g4a13hbgh69a1q8l6db0!nd_dft_wgth_jpg_3.jpeg"
+                alt="班味状态表情包"
+              />
+            </div>
+          </div>
+
+          <div class="report-section">
+            <span>典型症状</span>
+            <p id="symptomText"></p>
+          </div>
+
+          <div class="report-section">
+            <span>今日去班味处方</span>
+            <p id="adviceText"></p>
+          </div>
+
+          <div class="report-footer">
+            <span id="reportNo">NO. BW-0000</span>
+            <span>长按截图分享</span>
+          </div>
+        </div>
+
+        <div class="result-actions">
+          <button class="primary-btn" type="button" data-action="restart">重新检测</button>
+        </div>
+      </section>
+    </main>
+
+    <script src="./js/main.js"></script>
+  </body>
+</html>
